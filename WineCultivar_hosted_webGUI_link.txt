@@ -1,0 +1,6 @@
+Name: Ayinuola Adedolami
+Matric Number: 23CG034045
+Machine Learning Algorithm Used: Random Forest Classifier
+Model Persistence Method Used: Joblib
+Live URL of the Hosted Application: 
+GitHub Repository Link: 

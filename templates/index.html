@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wine Cultivar Origin Prediction System based on chemical properties.">
+    <title>Wine Cultivar Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Winelytics</h1>
+        
+        {% if prediction %}
+        <div class="result">
+            <h2>Predicted Origin</h2>
+            <div class="prediction-value">{{ prediction }}</div>
+            <p><a href="/" style="color: white; text-decoration: underline; margin-top: 10px; display: inline-block;">Predict Again</a></p>
+        </div>
+        {% else %}
+        <form method="POST" action="/">
+            <!-- Features: alcohol, flavanoids, color_intensity, hue, proline, malic_acid -->
+            <div class="form-group">
+                <label for="alcohol">Alcohol</label>
+                <input type="number" step="0.01" id="alcohol" name="alcohol" required placeholder="e.g. 13.5" min="10" max="15">
+            </div>
+            
+            <div class="form-group">
+                <label for="flavanoids">Flavanoids</label>
+                <input type="number" step="0.01" id="flavanoids" name="flavanoids" required placeholder="e.g. 2.8" min="0" max="6">
+            </div>
+            
+            <div class="form-group">
+                <label for="color_intensity">Color Intensity</label>
+                <input type="number" step="0.01" id="color_intensity" name="color_intensity" required placeholder="e.g. 4.6" min="1" max="13">
+            </div>
+            
+            <div class="form-group">
+                <label for="hue">Hue</label>
+                <input type="number" step="0.01" id="hue" name="hue" required placeholder="e.g. 1.05" min="0" max="2">
+            </div>
+            
+            <div class="form-group">
+                <label for="proline">Proline</label>
+                <input type="number" step="1" id="proline" name="proline" required placeholder="e.g. 1000" min="200" max="1700">
+            </div>
+
+            <div class="form-group">
+                <label for="malic_acid">Malic Acid</label>
+                <input type="number" step="0.01" id="malic_acid" name="malic_acid" required placeholder="e.g. 2.0" min="0" max="6">
+            </div>
+
+            <button type="submit">Predict Cultivar</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <footer>
+        &copy; 2026 Wine Cultivar Prediction System. All rights reserved.
+    </footer>
+</body>
+</html>
